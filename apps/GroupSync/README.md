@@ -59,22 +59,22 @@ firebase deploy --only firestore:rules,hosting --project groupsync-cs392
 
 `.github/workflows/groupsync.yml` runs lint, unit tests, emulator rules tests, and the production build on relevant PRs and pushes. Main-branch changes deploy only after checks pass. Configure the `groupsync-production` GitHub environment for any desired reviewer protection.
 
-### Pending CI authorization
+### CI authentication
 
-The workflow is prepared for **keyless Workload Identity Federation**, avoiding service-account JSON keys. Provisioning was blocked by automatic approval review because it creates persistent deployment access. No CI IAM grants were applied.
+The workflow uses **keyless Workload Identity Federation**, avoiding service-account JSON keys. The identity pool, provider, deployment service account, and IAM bindings have been provisioned.
 
-Required resources after approval:
+Configured resources:
 
 - Workload identity pool: `projects/649256389631/locations/global/workloadIdentityPools/groupsync-github`
 - OIDC provider: `github`, issuer `https://token.actions.githubusercontent.com`
 - Map `google.subject = assertion.sub`, `attribute.repository = assertion.repository`.
-- Restrict the provider condition to this repository's numeric repository ID, numeric owner ID, and `assertion.ref == 'refs/heads/main'` to prevent name-reuse or PR-based access.
+- The provider requires repository ID `1424874079`, owner ID `151417971`, `assertion.ref == 'refs/heads/main'`, and immutable subject `repo:Mythventor@151417971/CS392_Team_Repository@1424874079:environment:groupsync-production`. Pull requests, other repositories, and other environments cannot use this provider. This repository uses GitHub's immutable OIDC subject format; a name-only subject condition will reject its tokens.
 - Deployment service account: `groupsync-deploy@groupsync-cs392.iam.gserviceaccount.com`
 - On that account, grant `roles/iam.workloadIdentityUser` to the principal set ending in `/attribute.repository/Mythventor/CS392_Team_Repository` for the above pool.
 - Within **groupsync-cs392 only**, grant the service account `roles/firebasehosting.admin`, `roles/firebaserules.admin`, `roles/firebase.viewer`, and `roles/serviceusage.serviceUsageConsumer`.
 - Enable `iam.googleapis.com`, `iamcredentials.googleapis.com`, and `sts.googleapis.com` as needed.
 
-Until IAM is authorized and provisioned, checks can run after the files are pushed, but the deploy job will fail authentication. Source changes and the workflow are currently local; no commit or push has been made.
+If authentication reports `invalid_target`, verify that the pool and provider above exist and are active, and that the workflow uses their exact resource name. A generated `gha-creds-*.json` file alone does not confirm that token exchange succeeded. Do not commit these temporary credential files.
 
 ## Future AI integration
 

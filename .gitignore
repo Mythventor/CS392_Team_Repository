@@ -14,3 +14,6 @@
 # Test reports and caches
 **/coverage/
 **/.vitest/
+
+# Temporary Google GitHub Actions authentication files
+gha-creds-*.json
