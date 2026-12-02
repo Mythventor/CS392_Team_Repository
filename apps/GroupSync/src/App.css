@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .mobile-project{display:none}.modal .dialog-error{color:#a94635;background:#fff0ed;padding:10px 12px;border-radius:7px;margin-top:15px}.task-title{font-size:14px}
 @media(max-width:800px){.mobile-project{display:block;max-width:48%;border:1px solid #e1e7e2;border-radius:6px;font-size:12px;padding:5px 10px;background-color:white}.breadcrumb{display:none}.topbar>div{gap:10px}.notification{padding-left:10px}.topbar{gap:10px}}
+
+.task-card .due-label{font-weight:600;color:#8b6735;margin-top:8px}.task-card .due-label.overdue{color:#a33c2b}.reminder{margin-top:22px}.modal label>.help{margin:0;font-weight:400}
