@@ -4,7 +4,7 @@ import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebas
 import { doc, setDoc, getDoc, updateDoc, deleteDoc, writeBatch, collection, query, where, getDocs } from 'firebase/firestore'
 let env
 const owner = 'owner@example.com', teammate = 'member@example.com'
-const project = {name:'Demo',description:'Test',due:'2026-12-01',owner,members:[owner,teammate]}
+const project = {start:'2026-11-01',name:'Demo',description:'Test',due:'2026-12-01',owner,members:[owner,teammate]}
 const task = {id:'t1',title:'Build it',description:'',assignee:teammate,status:'To do',priority:'Medium',due:'2026-12-01',evidence:''}
 const dbFor = (email, verified=true) => env.authenticatedContext(email, {email,email_verified:verified}).firestore()
 before(async () => { env = await initializeTestEnvironment({projectId:'demo-groupsync',firestore:{rules:readFileSync('firestore.rules','utf8')}}) })
@@ -46,4 +46,14 @@ test('timeline entries are attributed to the writer and immutable', async () => 
  await assertSucceeds(setDoc(ref,log))
  await assertFails(updateDoc(ref,{text:'Rewritten'}))
  await assertFails(deleteDoc(ref))
+})
+
+test('project start dates are validated and legacy projects remain supported', async () => {
+ const db = dbFor(owner)
+ await assertFails(setDoc(doc(db,'projects/backwards'),{...project,start:'2026-12-02'}))
+ await assertFails(setDoc(doc(db,'projects/invalid'),{...project,start:'invalid'}))
+ const {start: _start,...legacy} = project
+ void _start
+ await assertSucceeds(setDoc(doc(db,'projects/legacy'),legacy))
+ await assertSucceeds(updateDoc(doc(db,'projects/p1'),{start:'2026-11-15'}))
 })

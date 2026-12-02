@@ -7,11 +7,12 @@ Group project organizer built with React, Vite, Firebase Authentication, Firesto
 ## Features
 
 - Multiple projects with descriptions, deadlines, and invited teammates.
-- Software, research, and presentation templates create editable starter tasks and distribute assignments evenly. No AI is used.
+- Software, Research, Presentation, and Custom plans create editable tasks and distribute assignments evenly. Custom plans accept one task per line (up to 50); leaving the list blank uses five general project stages. No AI is used.
+- Projects have a start date and final deadline. Generated task deadlines are spaced evenly through that period, ending on the final deadline. Short projects can have multiple tasks due on the same day. Every task deadline and assignment remains editable.
 - Task creation, editing, deletion, priorities, assignment, search, member filters, and three status columns.
 - Project progress and individual workload summaries.
 - Shared, append-only contribution timeline with author, time, and contribution notes. Notes are self-reported; this is not independent verification of work.
-- In-app upcoming/overdue reminders and personal `.ics` calendar export with a 24-hour alarm. Calendar apps control alarm behavior. No background push or email reminders.
+- Explicit due-soon (next three days), due-today, and overdue labels, plus a personal reminder summary that refreshes while the app stays open. In-app reminders and personal `.ics` calendar export with a 24-hour alarm. Calendar apps control alarm behavior. No background push or email reminders.
 - Google sign-in and live Firestore updates for verified, invited members. Project owners manage invitations; invitations grant access without sending email.
 - Browser-local demo available before sign-in. Demo projects are not automatically uploaded or shared. Clear browser site data to reset the demo.
 - Responsive layout, accessible labels, keyboard focus trapping, and Escape-to-close dialogs.
@@ -48,7 +49,7 @@ npm run test:rules
 npm run build
 ```
 
-The rules suite requires Java 21+ and Firebase CLI (`npm install -g firebase-tools@15.31.0`). It uses the isolated `demo-groupsync` emulator project, never production. Tests cover assignment distribution, progress, calendar escaping, reminders, verified member access, membership queries, owner-only invitations, atomic project creation, task validation, outsider denial, and immutable author-attributed events.
+The rules suite requires Java 21+ and Firebase CLI (`npm install -g firebase-tools@15.31.0`). It uses the isolated `demo-groupsync` emulator project, never production. Tests cover custom plans, staged deadlines, invalid dates, short schedules and daylight saving boundaries, assignment distribution, progress, calendar escaping, reminders, verified member access, membership queries, owner-only invitations, atomic project creation, task validation, outsider denial, and immutable author-attributed events.
 
 ## Deployment
 
@@ -76,9 +77,9 @@ Configured resources:
 
 If authentication reports `invalid_target`, verify that the pool and provider above exist and are active, and that the workflow uses their exact resource name. A generated `gha-creds-*.json` file alone does not confirm that token exchange succeeded. Do not commit these temporary credential files.
 
-## Future AI integration
+## Optional future AI integration
 
-`.env.example` includes unused **server-only** `AI_API_KEY` and `AI_MODEL` placeholders. There is no AI implementation, request, or AI key in the frontend. Do not use `VITE_` for an AI secret: Vite exposes those values to browsers. A future team implementation should keep credentials in a server secret manager, expose an authenticated endpoint, validate generated tasks, and let members review assignments before saving. Replace or supplement `starterTasks()` in `src/model.js` through that future service.
+`.env.example` includes unused **server-only** `AI_API_KEY` and `AI_MODEL` placeholders. There is no AI implementation, request, or AI key in the frontend. Do not use `VITE_` for an AI secret: Vite exposes those values to browsers. A future team implementation should keep credentials in a server secret manager, expose an authenticated endpoint, validate generated tasks, and let members review assignments before saving. The current app meets its task planning requirements without AI or an AI subscription. Replace or supplement `starterTasks()` in `src/model.js` through that future service.
 
 ## Data model and access
 
