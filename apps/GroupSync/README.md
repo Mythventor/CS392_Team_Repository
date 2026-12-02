@@ -29,16 +29,15 @@ npm run dev
 
 Public Firebase web configuration is checked in at `src/firebase-config.json`. It is an app identifier, not a server credential. Firestore rules protect project data. For a different Firebase project, copy `.env.example` to `.env.local` and fill all four `VITE_FIREBASE_*` values.
 
-### Required console step for live collaboration
+### Live collaboration
 
-The Firebase project, web app, free-tier Firestore database, Hosting deployment, and security rules have been created. **Firebase Authentication still needs initialization in the console.** Its REST initialization endpoint requires billing; no billing was enabled.
+Firebase Authentication is initialized and Google sign-in is enabled for `groupsync-cs392`. The authorized domains are `groupsync-cs392.web.app`, `groupsync-cs392.firebaseapp.com`, and `localhost`. The project remains on the no-cost Spark plan; no billing or AI service is enabled.
 
-1. Open https://console.firebase.google.com/project/groupsync-cs392/authentication and click **Get started**.
-2. Under **Sign-in method**, enable **Google**, choose a project support email, and save.
-3. Under **Settings → Authorized domains**, ensure `groupsync-cs392.web.app` and `groupsync-cs392.firebaseapp.com` are present. Add `localhost` for local sign-in testing.
-4. Open the deployed app, sign in, and create a project. Invite teammates using the exact email shown by their Google account.
+Open the deployed app, sign in with Google, and create a project. Invite teammates using the exact email shown by their Google account. Each teammate signs in independently to access shared projects; invitations do not send email.
 
-Until that step is complete, the deployed app supports the full local demo but live sign-in is unavailable. A real-user, multi-browser sign-in test remains pending this setup.
+Live verification completed: Google sign-in with a real account, project creation with staged starter tasks, persistence after reload, and task/evidence updates appearing in a second signed-in tab. Temporary verification data was removed afterward. This checked two clients of the same account; separate-user authorization is covered by the Firestore emulator rules suite.
+
+For a different Firebase project, initialize Authentication in its console, enable Google, select a support email, and authorize the deployment domains plus `localhost` if needed for local development.
 
 ## Verification
 
