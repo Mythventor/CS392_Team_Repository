@@ -32,6 +32,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
+      - name: Check GroupSync introduction script
+        run: node --check ../groupsync/script.js
       - name: Assemble project introductions
         working-directory: .
         run: python3 scripts/assemble-pages.py --output "$RUNNER_TEMP/project-pages"

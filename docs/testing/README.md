@@ -51,7 +51,9 @@ Tests use Vitest + jsdom, React Testing Library, and user-event. The real screen
 
 Build and lint `sites/here`, then check its walkthrough, FAQs, app links, and desktop/phone layouts. For `sites/passdown`, run `node --check script.js` and preview its static files; check both buyer/seller modes, FAQs, links, and narrow layouts. Neither introduction submits real check-ins, listings, or offers.
 
-Assemble the GitHub Pages artifact with `python3 scripts/assemble-pages.py --output /tmp/cs392-pages` after building Here!’s introduction. Verify the project index, `Here_Ad/`, `Passdown_Ad/`, and legacy `QRise_Ad/` redirect are present.
+For `sites/groupsync`, run `node --check script.js` and preview its static files; check all four sample plans, FAQ disclosures, navigation, links, and desktop/phone layouts. The plan examples never create real projects or send invitations.
+
+Assemble the GitHub Pages artifact with `python3 scripts/assemble-pages.py --output /tmp/cs392-pages` after building Here!’s introduction. Verify the project index, `Here_Ad/`, `Passdown_Ad/`, `GroupSync_Ad/`, and legacy `QRise_Ad/` redirect are present.
 
 ## Historical specification
 

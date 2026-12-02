@@ -4,7 +4,7 @@
 
 ## Work on one project at a time
 
-Use Node.js 24.12+ (`nvm install` / `nvm use` from the repository root). Run npm commands inside `apps/here`, `apps/passdown`, or `sites/here`. Each has its own `package.json` and committed lockfile. `sites/passdown` is static and needs only a local HTTP server. Dependencies, build output, logs, and local environment files are ignored.
+Use Node.js 24.12+ (`nvm install` / `nvm use` from the repository root). Run npm commands inside `apps/here`, `apps/passdown`, `apps/GroupSync`, or `sites/here`. Each has its own `package.json` and committed lockfile. `sites/passdown` and `sites/groupsync` are static and need only a local HTTP server. Dependencies, build output, logs, and local environment files are ignored.
 
 Copy the project’s `.env.example` to `.env.local` for local configuration. Never place private service-account keys or API secrets in `VITE_*` variables: those variables become public browser code. Existing tracked production configuration contains browser configuration, not server credentials.
 
@@ -37,13 +37,14 @@ The [Passdown workflow](../.github/workflows/passdown.yml) runs lint, unit and R
 
 ## Introductions on GitHub Pages
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes a single artifact containing both introductions. Publishing only one directory would remove the other from the live site.
+The [Pages workflow](../.github/workflows/pages.yml) publishes a single artifact containing all three introductions. Publishing only one directory would remove the others from the live site.
 
 | Public path | Source |
 | --- | --- |
 | `/` | `sites/index.html` project directory |
 | `/Here_Ad/` | `sites/here/dist/` after the Vite build |
 | `/Passdown_Ad/` | Public files in `sites/passdown/` |
+| `/GroupSync_Ad/` | Public files in `sites/groupsync/` |
 | `/QRise_Ad/` | Redirect to `../Here_Ad/` |
 
 To assemble the artifact locally from the repository root:

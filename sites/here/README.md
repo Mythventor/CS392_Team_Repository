@@ -18,7 +18,7 @@ Vite uses the `/CS392_Team_Repository/Here_Ad/` base path, including during loca
 
 ## Publishing
 
-The shared [Pages workflow](../../.github/workflows/pages.yml) builds this project and assembles both introductions with [assemble-pages.py](../../scripts/assemble-pages.py). Changes under `sites/` or to the publishing script on `main` trigger deployment. `Here_Ad/` is the canonical introduction address; `QRise_Ad/` redirects there to preserve existing links. Application deployment remains separate in `apps/here/`.
+The shared [Pages workflow](../../.github/workflows/pages.yml) builds this project and assembles all three introductions with [assemble-pages.py](../../scripts/assemble-pages.py). Changes under `sites/` or to the publishing script on `main` trigger deployment. `Here_Ad/` is the canonical introduction address; `QRise_Ad/` redirects there to preserve existing links. Application deployment remains separate in `apps/here/`.
 
 ## Content and checks
 

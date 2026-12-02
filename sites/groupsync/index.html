@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#28785d">
+  <meta name="description" content="GroupSync helps student teams turn projects into shared task plans, divide responsibilities, track deadlines, and see everyone's contributions.">
+  <meta property="og:title" content="GroupSync | Together, on track">
+  <meta property="og:description" content="Shared plans. Real progress. A simple workspace for your next group project.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mythventor.github.io/CS392_Team_Repository/GroupSync_Ad/">
+  <title>GroupSync | Together, on track</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="GroupSync home"><img src="favicon.svg" width="36" height="36" alt="">GroupSync<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#questions">Questions</a><a class="button compact" href="https://groupsync-cs392.web.app/">Open GroupSync</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">TOGETHER, ON TRACK</p>
+        <h1 id="hero-title">Shared plans.<br><span>Real progress.</span></h1>
+        <p class="lede">Turn your next group project into clear tasks, shared deadlines, and a record of everyone’s contributions.</p>
+        <div class="hero-actions"><a class="button" href="https://groupsync-cs392.web.app/">Try GroupSync</a><a class="text-link" href="#how-it-works">See how it works</a></div>
+      </div>
+      <figure class="app-preview">
+        <div class="preview-frame"><img src="workspace.jpg" width="1280" height="1665" alt="GroupSync’s demo workspace with a project progress summary, tasks organized by status, and a contribution timeline" fetchpriority="high"></div>
+        <figcaption>The actual app, shown with sample project data.</figcaption>
+      </figure>
+    </section>
+
+    <section id="how-it-works" class="planning section-space" aria-labelledby="planning-title">
+      <div class="wrap planning-grid">
+        <div class="planning-copy">
+          <h2 id="planning-title">A starting point.<br>Then make it yours.</h2>
+          <p class="section-intro">Skip the blank page. Start with a plan your whole team can work from.</p>
+          <div class="workflow">
+            <article><h3>Choose your project.</h3><p>Pick Software, Research, Presentation, or Custom. Add your dates and teammates to generate an editable task plan.</p></article>
+            <article><h3>Share the responsibility.</h3><p>Tasks are divided evenly and deadlines spaced across your project. Adjust titles, owners, and due dates together.</p></article>
+            <article><h3>Keep things moving.</h3><p>Move tasks from To do to In progress to Done. See progress and spot upcoming or overdue work at a glance.</p></article>
+          </div>
+        </div>
+        <div class="plan-example">
+          <div class="plan-heading"><span class="example-label">EXPLORE A SAMPLE PLAN</span><h3 id="plan-title">A software project</h3><p>A 10-day project. Three teammates. One clear plan.</p></div>
+          <div class="plan-picker" role="group" aria-label="Choose a sample project plan" hidden>
+            <button type="button" data-plan="software" aria-pressed="true" aria-controls="sample-tasks">Software</button>
+            <button type="button" data-plan="research" aria-pressed="false" aria-controls="sample-tasks">Research</button>
+            <button type="button" data-plan="presentation" aria-pressed="false" aria-controls="sample-tasks">Presentation</button>
+            <button type="button" data-plan="custom" aria-pressed="false" aria-controls="sample-tasks">Custom</button>
+          </div>
+          <ol id="sample-tasks" class="sample-tasks" aria-live="polite" aria-atomic="true">
+            <li><span class="task-owner">Alex</span><span class="task-name">Define requirements and success criteria</span><span class="task-day">Day 2</span></li>
+            <li><span class="task-owner">Jamie</span><span class="task-name">Design the user experience</span><span class="task-day">Day 4</span></li>
+            <li><span class="task-owner">Sam</span><span class="task-name">Build the core features</span><span class="task-day">Day 6</span></li>
+            <li><span class="task-owner">Alex</span><span class="task-name">Test and fix issues</span><span class="task-day">Day 8</span></li>
+            <li><span class="task-owner">Jamie</span><span class="task-name">Prepare the demo and documentation</span><span class="task-day">Day 10</span></li>
+          </ol>
+          <p class="example-note" id="plan-note">Illustrative assignments and timing. In the app, every task is editable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contributions wrap section-space" aria-labelledby="contribution-title">
+      <div class="contribution-heading"><h2 id="contribution-title">See the work<br>behind the progress.</h2><p class="section-intro">“I finished my part” is more useful when everyone can see what changed.</p></div>
+      <div class="contribution-grid">
+        <figure class="journal-example">
+          <figcaption>EXAMPLE CONTRIBUTION ENTRY</figcaption>
+          <p class="journal-actor">Alex completed <strong>Define requirements and success criteria</strong></p>
+          <blockquote>Requirements agreed and shared in the project brief. Ready for the design handoff.</blockquote>
+          <p class="journal-time">Day 2 · 2:15 p.m.</p>
+        </figure>
+        <div class="contribution-copy">
+          <article><h3>A shared contribution timeline.</h3><p>Task changes record who made them, when they happened, and the contribution note or evidence provided.</p></article>
+          <article><h3>Your next deadline, in view.</h3><p>My tasks shows your assigned work. Due-soon and overdue notices help you decide what needs attention next.</p></article>
+          <article><h3>A calendar that fits your routine.</h3><p>Export your unfinished tasks to a calendar file with a 24-hour reminder. Your calendar app controls how that reminder appears.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="faq wrap section-space" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you get the team together.</h2>
+      <div class="faq-list">
+        <details><summary>Can I try it without signing in?</summary><p>Yes. The app opens with a demo workspace. Demo edits stay in that browser only. Sign in with Google to create shared projects; demo projects are not automatically copied into your account.</p></details>
+        <details><summary>How do my teammates join?</summary><p>The project owner adds teammates using their Google account email addresses. They sign in with those accounts to see the project. Adding an email grants access, but GroupSync does not send an invitation email.</p></details>
+        <details><summary>Does it need AI to make a task plan?</summary><p>No. Software, Research, and Presentation templates generate starter tasks using preset stages. Custom lets you enter up to 50 task titles, or use a general five-stage plan. Assignments and deadlines are generated automatically, and you can edit them afterward. No AI subscription is needed.</p></details>
+        <details><summary>Will GroupSync send me reminders?</summary><p>The app labels work as overdue, due today, or due soon within the next three days. You can also export personal tasks to a calendar file. GroupSync does not send background push notifications or reminder emails.</p></details>
+        <details><summary>Does the timeline verify someone’s contribution?</summary><p>The timeline records account-attributed task activity and self-reported evidence notes. It does not independently verify the work or measure its quality, and should not be treated as an automatic grading system.</p></details>
+        <details><summary>Where is our project information stored?</summary><p>The app uses Google/Firebase Authentication and stores shared projects, member emails, tasks, and contribution entries in Firestore, with access limited by project membership rules. This introduction has no forms, analytics scripts, remote fonts, or app database connections. GitHub Pages receives normal hosting requests. <a href="https://firebase.google.com/support/privacy/">Firebase privacy information</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p></details>
+      </div>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="closing-title"><div><h2 id="closing-title">Make the next project<br>a team effort.</h2><p>Bring the plan, the deadlines, and the work together.</p></div><a class="button" href="https://groupsync-cs392.web.app/">Open GroupSync</a></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top" aria-label="GroupSync home"><img src="favicon.svg" width="30" height="30" alt="">GroupSync<span>.</span></a><p>A CS 392 student prototype · Fall 2026</p><div><a href="../">All projects</a><a href="https://github.com/Mythventor/CS392_Team_Repository/tree/main/apps/GroupSync">Source &amp; documentation</a></div></footer>
+</body>
+</html>

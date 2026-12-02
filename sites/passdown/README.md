@@ -16,6 +16,6 @@ Open http://localhost:5174. Check both walkthrough buttons, FAQs, navigation, ap
 
 ## Publishing
 
-The shared [Pages workflow](../../.github/workflows/pages.yml) copies the four public files into the `Passdown_Ad/` directory of the Pages artifact, alongside Here!’s introduction. Source folders can change without changing the public URL. The workflow deploys both sites together on `main`.
+The shared [Pages workflow](../../.github/workflows/pages.yml) copies the four public files into the `Passdown_Ad/` directory of the Pages artifact, alongside the Here! and GroupSync introductions. Source folders can change without changing the public URL. The workflow deploys all three sites together on `main`.
 
 The introduction loads no external fonts, images, analytics, or app SDKs. GitHub Pages receives ordinary hosting requests. The linked application uses Firebase and Cloudinary; recheck the FAQ whenever its data handling changes.

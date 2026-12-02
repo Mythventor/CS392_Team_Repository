@@ -10,7 +10,7 @@ Contributors: Mengpang Xing, Angela Wan, Alison Bosch, and Yuqi Liao.
 | --- | --- | --- | --- |
 | **Here!** | [Open attendance app](https://here--attendance.web.app) | [How Here! works](https://mythventor.github.io/CS392_Team_Repository/Here_Ad/) | [App](apps/here/) · [Website](sites/here/) |
 | **Passdown** | [Open marketplace](https://passdown-cs392.web.app) | [How Passdown works](https://mythventor.github.io/CS392_Team_Repository/Passdown_Ad/) | [App](apps/passdown/) · [Website](sites/passdown/) |
-| **GroupSync** | [Open project organizer](https://groupsync-cs392.web.app) | Task plans, assignments, deadlines, progress, and a shared contribution timeline | [App](apps/GroupSync/) |
+| **GroupSync** | [Open project organizer](https://groupsync-cs392.web.app) | [How GroupSync works](https://mythventor.github.io/CS392_Team_Repository/GroupSync_Ad/) | [App](apps/GroupSync/) · [Website](sites/groupsync/) |
 
 ## Repository layout
 
@@ -20,11 +20,12 @@ apps/
   here/          Here! attendance app · React/Vite + Firebase
   passdown/      Passdown resale app · React/Vite + Firebase + Cloudinary
 sites/
+  groupsync/     GroupSync introduction · static HTML/CSS/JS
   here/          Here! introduction · React/Vite
   passdown/      Passdown introduction · static HTML/CSS/JS
   index.html     GitHub Pages project directory
 scripts/
-  assemble-pages.py  Collect both introductions for GitHub Pages
+  assemble-pages.py  Collect all three introductions for GitHub Pages
 docs/            Development, deployment, and test documentation
 .github/workflows/  CI and publishing
 ```
@@ -48,6 +49,7 @@ For Passdown’s local demo, use `npm run dev:emulator` instead; see its README 
 - [GroupSync setup and features](apps/GroupSync/README.md)
 - [Here! setup and features](apps/here/README.md)
 - [Passdown setup and features](apps/passdown/README.md)
+- [GroupSync introduction setup](sites/groupsync/README.md)
 - [Here! introduction setup](sites/here/README.md)
 - [Passdown introduction setup](sites/passdown/README.md)
 - [Development and deployment](docs/README.md)

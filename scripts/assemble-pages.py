@@ -1,4 +1,4 @@
-"""Assemble both introductions, the project index, and the legacy redirect."""
+"""Assemble all project introductions, the project index, and the legacy redirect."""
 import argparse
 from pathlib import Path
 import shutil
@@ -14,17 +14,22 @@ def main():
     if not (here / 'index.html').is_file():
         parser.error('Build sites/here with npm run build before assembling Pages.')
     # All inputs must exist before writing the deployment artifact.
-    public_files = ['index.html', 'styles.css', 'script.js', 'favicon.svg']
-    for name in public_files:
-        if not (ROOT / 'sites/passdown' / name).is_file():
-            parser.error(f'Missing Passdown public file: {name}')
+    introductions = {
+        'Passdown_Ad': ('passdown', ['index.html', 'styles.css', 'script.js', 'favicon.svg']),
+        'GroupSync_Ad': ('groupsync', ['index.html', 'styles.css', 'script.js', 'favicon.svg', 'workspace.jpg']),
+    }
+    for source, public_files in introductions.values():
+        for name in public_files:
+            if not (ROOT / 'sites' / source / name).is_file():
+                parser.error(f'Missing {source} public file: {name}')
     output.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / 'sites/index.html', output / 'index.html')
     shutil.copytree(here, output / 'Here_Ad', dirs_exist_ok=True)
-    passdown = output / 'Passdown_Ad'
-    passdown.mkdir(exist_ok=True)
-    for name in public_files:
-        shutil.copy2(ROOT / 'sites/passdown' / name, passdown / name)
+    for destination, (source, public_files) in introductions.items():
+        target = output / destination
+        target.mkdir(exist_ok=True)
+        for name in public_files:
+            shutil.copy2(ROOT / 'sites' / source / name, target / name)
     legacy = output / 'QRise_Ad'
     legacy.mkdir(exist_ok=True)
     (legacy / 'index.html').write_text('''<!doctype html>
@@ -36,7 +41,7 @@ def main():
 <body><p>QRise is now Here!, a class attendance app. <a href="../Here_Ad/">Visit the Here! introduction</a>.</p></body></html>
 ''', encoding='utf-8')
     (output / '.nojekyll').touch()
-    print(f'Assembled Here_Ad/, Passdown_Ad/, QRise_Ad/ redirect, and index at {output}')
+    print(f'Assembled Here_Ad/, Passdown_Ad/, GroupSync_Ad/, QRise_Ad/ redirect, and index at {output}')
 
 
 if __name__ == '__main__':
